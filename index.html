@@ -7,7 +7,7 @@
     <h1>Search for a Value</h1>
     <label>Enter array values (separated by commas):</label>
     <br>
-    <input type="text" id="arrayInput" value="10,20,30,40">
+    <input type="text" id="arrayInput">
     <br><br>
     <label>Enter value to search:</label>
     <br>
@@ -20,10 +20,19 @@
         function searchArray() {
             let input = document.getElementById("arrayInput").value;
             let searchValue = document.getElementById("searchValue").value;
-            let array = input.split(",");
+            let array = [];
+            let value = "";
+            for (let i = 0; i <= input.length; i++) {
+                if (input[i] == "," || i == input.length) {
+                    array[array.length] = value.trim();
+                    value = "";
+                } else {
+                    value += input[i];
+                }
+            }
             let found = false;
             for (let i = 0; i < array.length; i++) {
-                if (array[i].trim() == searchValue.trim()) {
+                if (array[i] == searchValue.trim()) {
                     document.getElementById("result").innerHTML =
                         'Value "' + searchValue + '" found at index ' + i + '.';
                     found = true;
